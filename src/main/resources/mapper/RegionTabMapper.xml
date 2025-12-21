@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.travel.dao.RegionTabDao">
+
+    <resultMap id="regionTabResultMap" type="com.example.travel.entity.RegionTab">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <!-- 根据ID查询地区标签 -->
+    <select id="findById" resultMap="regionTabResultMap">
+        SELECT * FROM region_tabs WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有地区标签 -->
+    <select id="findAll" resultMap="regionTabResultMap">
+        SELECT * FROM region_tabs ORDER BY sort_order, id
+    </select>
+
+    <!-- 根据名称查询地区标签 -->
+    <select id="findByName" resultMap="regionTabResultMap">
+        SELECT * FROM region_tabs WHERE name = #{name}
+    </select>
+
+    <!-- 新增地区标签 -->
+    <insert id="insert" parameterType="com.example.travel.entity.RegionTab" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO region_tabs (
+            name, 
+            sort_order, 
+            created_at
+        ) VALUES (
+            #{name}, 
+            #{sortOrder}, 
+            #{createdAt}
+        )
+    </insert>
+
+    <!-- 更新地区标签 -->
+    <update id="update" parameterType="com.example.travel.entity.RegionTab">
+        UPDATE region_tabs
+        SET 
+            name = #{name},
+            sort_order = #{sortOrder}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除地区标签 -->
+    <delete id="delete">
+        DELETE FROM region_tabs WHERE id = #{id}
+    </delete>
+
+    <!-- 统计地区标签总数 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM region_tabs
+    </select>
+</mapper>

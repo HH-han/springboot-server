@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.travel.dao.CityDao">
+
+    <resultMap id="cityResultMap" type="com.example.travel.entity.City">
+        <id column="id" property="id"/>
+        <result column="destination_id" property="destination.id"/>
+        <result column="city_name" property="cityName"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <!-- 根据ID查询城市 -->
+    <select id="findById" parameterType="java.lang.Integer" resultMap="cityResultMap">
+        SELECT * FROM cities WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有城市 -->
+    <select id="findAll" resultMap="cityResultMap">
+        SELECT * FROM cities
+    </select>
+
+    <!-- 根据目的地ID查询城市 -->
+    <select id="findByDestinationId" parameterType="java.lang.Integer" resultMap="cityResultMap">
+        SELECT * FROM cities WHERE destination_id = #{destinationId}
+    </select>
+
+    <!-- 根据地区名称查询城市 -->
+    <select id="findByRegionName" parameterType="java.lang.String" resultMap="cityResultMap">
+        SELECT c.* FROM cities c
+        JOIN travel_destination td ON c.destination_id = td.id
+        WHERE td.name = #{regionName}
+    </select>
+
+    <!-- 新增城市 -->
+    <insert id="insert" parameterType="com.example.travel.entity.City" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO cities (destination_id, city_name, sort_order, created_at)
+        VALUES (#{destination.id}, #{cityName}, #{sortOrder}, #{createdAt})
+    </insert>
+
+    <!-- 更新城市 -->
+    <update id="update" parameterType="com.example.travel.entity.City">
+        UPDATE cities
+        SET destination_id = #{destination.id}, city_name = #{cityName}, sort_order = #{sortOrder}, created_at = #{createdAt}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除城市 -->
+    <delete id="delete" parameterType="java.lang.Integer">
+        DELETE FROM cities WHERE id = #{id}
+    </delete>
+
+    <!-- 统计城市总数 -->
+    <select id="count" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM cities
+    </select>
+
+    <!-- 根据目的地ID统计城市数量 -->
+    <select id="countByDestinationId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM cities WHERE destination_id = #{destinationId}
+    </select>
+
+    <!-- 批量插入城市 -->
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO cities (destination_id, city_name, sort_order, created_at)
+        VALUES
+        <foreach collection="cities" item="city" separator=",">
+            (#{city.destination.id}, #{city.cityName}, #{city.sortOrder}, #{city.createdAt})
+        </foreach>
+    </insert>
+</mapper>

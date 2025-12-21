@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.travel.dao.TravelDestinationDao">
+
+    <!-- 结果映射定义 - 包含城市列表的完整旅游目的地结果 -->
+    <resultMap id="travelDestinationResultMap" type="com.example.travel.entity.TravelDestination">
+        <id column="id" property="id"/>
+        <result column="name" property="provinceName"/>
+        <result column="created_at" property="createdAt"/>
+        
+        <!-- 一对多关联关系 - 城市列表 -->
+        <collection property="cities" ofType="com.example.travel.entity.City" fetchType="lazy">
+            <id column="city_id" property="id"/>
+            <result column="city_name" property="cityName"/>
+            <result column="city_sort_order" property="sortOrder"/>
+            <result column="city_created_at" property="createdAt"/>
+        </collection>
+    </resultMap>
+    
+    <!-- 结果映射定义 - 不包含城市列表的简化旅游目的地结果 -->
+    <resultMap id="travelDestinationSimpleResultMap" type="com.example.travel.entity.TravelDestination">
+        <id column="id" property="id"/>
+        <result column="name" property="provinceName"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <!-- 根据ID查询旅游目的地 -->
+    <select id="findById" resultMap="travelDestinationResultMap">
+        SELECT 
+            td.id,
+            td.name,
+            td.created_at
+        FROM travel_destination td
+        WHERE td.id = #{id}
+    </select>
+
+    <!-- 查询所有旅游目的地 -->
+    <select id="findAll" resultMap="travelDestinationSimpleResultMap">
+        SELECT 
+            td.id,
+            td.name,
+            td.created_at
+        FROM travel_destination td
+        ORDER BY td.id
+    </select>
+
+    <!-- 根据地区ID查询旅游目的地 -->
+    <select id="findByRegionId" resultMap="travelDestinationSimpleResultMap">
+        SELECT 
+            td.id,
+            td.name,
+            td.created_at
+        FROM travel_destination td
+        ORDER BY td.id
+    </select>
+
+    <!-- 根据地区名称查询旅游目的地 -->
+    <select id="findByRegionName" resultMap="travelDestinationSimpleResultMap">
+        SELECT 
+            td.id,
+            td.name,
+            td.created_at
+        FROM travel_destination td
+        ORDER BY td.id
+    </select>
+
+    <!-- 新增旅游目的地 -->
+    <insert id="insert" parameterType="com.example.travel.entity.TravelDestination" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO travel_destination (
+            name, 
+            created_at
+        ) VALUES (
+            #{provinceName}, 
+            #{createdAt}
+        )
+    </insert>
+
+    <!-- 更新旅游目的地 -->
+    <update id="update" parameterType="com.example.travel.entity.TravelDestination">
+        UPDATE travel_destination
+        SET 
+            name = #{provinceName}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除旅游目的地 -->
+    <delete id="delete">
+        DELETE FROM travel_destination WHERE id = #{id}
+    </delete>
+
+    <!-- 统计旅游目的地总数 -->
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM travel_destination
+    </select>
+
+    <!-- 根据地区名称统计旅游目的地数量 -->
+    <select id="countByRegionName" resultType="int">
+        SELECT COUNT(*)
+        FROM travel_destination td
+        LEFT JOIN region_tabs rt ON td.region_id = rt.id
+        WHERE rt.name = #{regionName}
+    </select>
+
+    <!-- 查询所有旅游目的地及其城市列表 -->
+    <select id="getTravelDestinationsWithCities" resultMap="travelDestinationResultMap">
+        SELECT 
+            td.id,
+            td.name,
+            COALESCE(td.created_at, CURRENT_TIMESTAMP) AS created_at,
+            c.id AS city_id,
+            c.city_name,
+            c.sort_order AS city_sort_order,
+            c.created_at AS city_created_at
+        FROM travel_destination td
+        LEFT JOIN cities c ON td.id = c.destination_id
+        ORDER BY td.id, c.sort_order
+    </select>
+
+</mapper>
