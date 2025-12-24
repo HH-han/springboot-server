@@ -8,6 +8,7 @@
         <result column="category" property="category"/>
         <result column="image" property="image"/>
         <result column="price" property="price"/>
+        <result column="sales" property="sales"/>
         <result column="description" property="description"/>
         <result column="created_at" property="created_at" />
         <result column="cities" property="cities" typeHandler="com.example.travel.handler.TypeHandler"/>
@@ -51,12 +52,13 @@
     </select>
     <!-- 新增 -->
     <insert id="insertDestination" parameterType="com.example.travel.entity.Destination">
-        INSERT INTO travel_destination (name, category, image, price, cities, description, rating, badgeText, status, isDiscounted, update_at, isFeatured)
+        INSERT INTO travel_destination (name, category, image, price, sales, cities, description, rating, badgeText, status, isDiscounted, update_at, isFeatured)
         VALUES (
                    #{name},
                    #{category},
                    #{image,jdbcType=VARCHAR},
                    #{price},
+                   #{sales},
                    #{cities, typeHandler=com.example.travel.handler.TypeHandler},
                    #{description,jdbcType=VARCHAR},
                    #{rating,jdbcType=VARCHAR},
@@ -76,6 +78,7 @@
             category = #{category},
             image = #{image,jdbcType=VARCHAR},
             price = #{price,jdbcType=DECIMAL},
+            sales = #{sales,jdbcType=INTEGER},
             cities = #{cities, typeHandler=com.example.travel.handler.TypeHandler},
             description = #{description,jdbcType=VARCHAR},
             rating = #{rating,jdbcType=VARCHAR},

@@ -16,6 +16,7 @@ public class Destination {
     private String description;
     private String image;
     private int price;
+    private String sales;
     private LocalDateTime created_at;
     private String rating;
     private String badgeText;
@@ -70,6 +71,14 @@ public class Destination {
 
     public void setPrice(int price) {
         this.price = price;
+    }
+
+    public String getSales() {
+        return sales;
+    }
+
+    public void setSales(String sales) {
+        this.sales = sales;
     }
 
     public LocalDateTime getCreated_at() {
