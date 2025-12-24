@@ -14,6 +14,7 @@ public class Destination {
     private String category;
     private List<String> cities;
     private String description;
+    private String Detailedinformation;
     private String image;
     private int price;
     private String sales;
@@ -95,6 +96,14 @@ public class Destination {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getDetailedinformation() {
+        return Detailedinformation;
+    }
+
+    public void setDetailedinformation(String detailedinformation) {
+        Detailedinformation = detailedinformation;
     }
 
     public String getRating() {
